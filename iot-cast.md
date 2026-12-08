@@ -1,6 +1,6 @@
 ---
 title: IoT — Google Cast (Android TV)
-nav_order: 10
+nav_order: 11
 ---
 
 # IoT — Reconocimiento de un dispositivo Google Cast / Android TV
