@@ -1,0 +1,6 @@
+# Payloads y binarios de ejercicios (no versionar)
+*.elf
+*.exe
+*.asp
+shell.*
+rev_shell.*
