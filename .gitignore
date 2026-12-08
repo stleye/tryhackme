@@ -4,3 +4,6 @@
 *.asp
 shell.*
 rev_shell.*
+
+# Salidas de scans
+*.nmap
