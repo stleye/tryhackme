@@ -1,6 +1,7 @@
 ---
-title: Web App Basics (HTTP, URL, headers)
-nav_order: 9
+title: Web App Basics
+parent: Web
+nav_order: 1
 ---
 
 # Fundamentos de Web Apps (HTTP, URL, headers)

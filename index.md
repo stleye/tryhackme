@@ -18,6 +18,6 @@ Usá el **buscador** de arriba o la barra lateral para navegar.
 - **[Moniker Link (CVE-2024-21413)]({% link moniker.md %})** — vuln de Outlook.
 - **[Metasploit]({% link metasploit.md %})** — framework, msfvenom, explotación.
 - **[Meterpreter]({% link meterpreter.md %})** — agente de post-explotación.
-- **[Web App Basics]({% link web-basics.md %})** — HTTP, URL, métodos, códigos, headers de seguridad.
+- **[Web]({% link web.md %})** — fundamentos web: HTTP/URL/headers y JavaScript (seguridad).
 - **[IoT — Google Cast]({% link iot-cast.md %})** — recon de un Android TV / Chromecast.
 - **[Rooms]({% link rooms.md %})** — recorridos completos: Blue, Biblioteca.
