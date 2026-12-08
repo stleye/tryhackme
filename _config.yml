@@ -12,10 +12,18 @@ aux_links:
     - "https://github.com/stleye/tryhackme"
 aux_links_new_tab: true
 
+# Aplicar el layout del tema (sidebar + buscador + header) a todas las paginas
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
 # No procesar estos archivos como paginas del sitio
 exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
   - hydra.restore
+  - vendor
   - "*.nmap"
