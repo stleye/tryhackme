@@ -1,0 +1,21 @@
+---
+title: Inicio
+nav_order: 1
+---
+
+# TryHackMe Notes
+
+Notas y *cheatsheets* personales del recorrido por **TryHackMe** (Cyber Security 101 / Exploitation Basics). Chuleta/recordatorio práctico, no documentación exhaustiva.
+
+Usá el **buscador** de arriba o la barra lateral para navegar.
+
+## Contenido
+
+- **[Windows]({% link windows.md %})** — utilidades, comandos CMD/PowerShell, administración.
+- **[OSINT y buscadores]({% link osint.md %})** — operadores de Google, reconocimiento pasivo.
+- **[Redes]({% link redes.md %})** — puertos de servicios, tcpdump, Nmap cheatsheet.
+- **[Hashcat]({% link hashcat.md %})** — cracking de hashes.
+- **[Moniker Link (CVE-2024-21413)]({% link moniker.md %})** — vuln de Outlook.
+- **[Metasploit]({% link metasploit.md %})** — framework, msfvenom, explotación.
+- **[Meterpreter]({% link meterpreter.md %})** — agente de post-explotación.
+- **[Rooms]({% link rooms.md %})** — recorridos completos: Blue, Biblioteca.

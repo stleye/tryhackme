@@ -1,0 +1,21 @@
+title: TryHackMe Notes
+description: Notas y cheatsheets de TryHackMe (Cyber Security 101 / Exploitation Basics)
+baseurl: "/tryhackme"
+url: "https://stleye.github.io"
+theme: just-the-docs
+color_scheme: dark
+search_enabled: true
+heading_anchors: true
+
+aux_links:
+  "Ver en GitHub":
+    - "https://github.com/stleye/tryhackme"
+aux_links_new_tab: true
+
+# No procesar estos archivos como paginas del sitio
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - hydra.restore
+  - "*.nmap"

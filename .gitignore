@@ -7,3 +7,13 @@ rev_shell.*
 
 # Salidas de scans
 *.nmap
+
+# Sesiones de herramientas
+hydra.restore
+
+# Artefactos de build de Jekyll / GitHub Pages
+_site/
+.jekyll-cache/
+.jekyll-metadata
+vendor/
+.bundle/
