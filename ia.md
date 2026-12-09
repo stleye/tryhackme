@@ -1,0 +1,11 @@
+---
+title: Inteligencia Artificial
+nav_order: 12
+has_children: true
+---
+
+# Inteligencia Artificial
+
+Conceptos de IA aplicados a ciberseguridad, del learning path *AI Security* de TryHackMe.
+
+- [Intro a la IA]({% link ia-intro.md %}) — IA, ML, Deep Learning, redes neuronales y LLMs explicados desde cero.

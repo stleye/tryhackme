@@ -21,4 +21,5 @@ Usá el **buscador** de arriba o la barra lateral para navegar.
 - **[Web]({% link web.md %})** — fundamentos web: HTTP/URL/headers y JavaScript (seguridad).
 - **[Databases]({% link databases.md %})** — SQL fundamentals y su uso ofensivo (SQLi).
 - **[IoT — Google Cast]({% link iot-cast.md %})** — recon de un Android TV / Chromecast.
+- **[Inteligencia Artificial]({% link ia.md %})** — IA, ML, Deep Learning, redes neuronales y LLMs.
 - **[Rooms]({% link rooms.md %})** — recorridos completos: Blue, Biblioteca.
