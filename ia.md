@@ -9,3 +9,4 @@ has_children: true
 Conceptos de IA aplicados a ciberseguridad, del learning path *AI Security* de TryHackMe.
 
 - [Intro a la IA]({% link ia-intro.md %}) — IA, ML, Deep Learning, redes neuronales y LLMs explicados desde cero.
+- [AI Security]({% link ia-security.md %}) — vulnerabilidades de los modelos, ataques potenciados con IA, defensa y adopción segura.
