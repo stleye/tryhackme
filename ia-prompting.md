@@ -64,6 +64,16 @@ Es un **límite, no un objetivo**. El modelo no resume para entrar: si llega al 
 
 Solo considera los tokens más probables **hasta sumar ese porcentaje**. Con `0.9` usa los que juntan el 90% y descarta la cola de opciones raras. Más alto = lista más larga.
 
+Ejemplo con *"El cielo es ___"*:
+
+| Opción | Probabilidad | Suma | ¿Entra con top-p 0.9? |
+|---|---|---|---|
+| azul | 60% | 60% | Sí |
+| gris | 20% | 80% | Sí |
+| celeste | 10% | 90% | Sí |
+| infinito | 6% | 96% | No |
+| queso | 4% | 100% | No |
+
 **Temperature vs top-p:** temperature cambia **cuánto pesa** cada opción, top-p decide **cuáles entran**. Ajustá **uno u otro, no los dos**: combinados son difíciles de predecir.
 
 ## Context window: la memoria
@@ -80,6 +90,36 @@ Si te pasás, **se pierde lo más viejo** de la conversación sin avisar.
 
 > **Matiz (no es de la room):** depende de la aplicación. Muchas APIs devuelven un **error** en vez de recortar, y algunos chats **resumen** lo anterior.
 
+## Los 4 pilares de un buen prompt
+
+| Pilar | Pregunta que responde | Ejemplo |
+|---|---|---|
+| **Instruction** (tarea) | ¿Qué tiene que hacer? Con un verbo claro | "Analizá estos logs de SSH" |
+| **Context** (contexto) | ¿Qué necesita saber? Rol, audiencia, datos | "Sos analista SOC. El servidor está expuesto a internet" |
+| **Output format** (formato) | ¿Cómo querés la respuesta? | "En una tabla: IP, intentos, severidad" |
+| **Constraints** (límites) | ¿Qué reglas tiene que cumplir? | "Máximo 5 filas. Si falta un dato, decilo, no lo inventes" |
+
+Los cuatro juntos:
+
+```
+Sos analista SOC y revisás un servidor Linux expuesto a internet.   ← contexto
+Analizá estos logs de SSH y detectá intentos de fuerza bruta.       ← instrucción
+Respondé en una tabla con IP, cantidad de intentos y severidad.     ← formato
+Máximo 5 filas. Si falta un dato, decilo, no lo inventes.           ← límites
+```
+
+### Específico no es lo mismo que largo
+
+| | Ejemplo | Problema |
+|---|---|---|
+| **Muy vago** | "Escribí una función que maneje datos de usuario" | ¿Qué es "manejar"? El modelo adivina |
+| **Muy verboso** | "...un objeto o quizás un array, validalo pero también transformalo, que sea rápido, etc." | La tarea queda enterrada y puede ignorar partes |
+| **Justo** | "Función JavaScript que: (1) recibe un usuario con name, email y age; (2) valida el email; (3) devuelve el objeto o un error con las fallas" | Entrada, validación y resultado definidos |
+
+- Mezclar muchas tareas o detalles de más puede causar respuestas dispersas o **alucinaciones**.
+- Es **iterativo**: probás, mirás qué falló y ajustás.
+- Si importa un patrón, mostrale ejemplos (**few-shot**).
+
 ## Glosario rápido para preguntas de la room
 
 | Término | Qué es |
@@ -93,3 +133,8 @@ Si te pasás, **se pierde lo más viejo** de la conversación sin avisar.
 | Otro nombre de top-p | **Nucleus sampling** |
 | Memoria máxima del modelo, en tokens | **Context window** |
 | Palabras por token en inglés | **≈ 0,75** |
+| Los 4 pilares de un prompt | **Instruction, Context, Output format, Constraints** |
+| Pilar que define la tarea con un verbo | **Instruction** |
+| Pilar que da información de fondo o un rol | **Context** |
+| Pilar que define la estructura de la respuesta | **Output format** |
+| Pilar que pone reglas o límites | **Constraints** |
