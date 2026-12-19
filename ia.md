@@ -10,3 +10,4 @@ Conceptos de IA aplicados a ciberseguridad, del learning path *AI Security* de T
 
 - [Intro a la IA]({% link ia-intro.md %}) — IA, ML, Deep Learning, redes neuronales y LLMs explicados desde cero.
 - [AI Security]({% link ia-security.md %}) — vulnerabilidades de los modelos, ataques potenciados con IA, defensa y adopción segura.
+- [Fine-tuning y modelos heredados]({% link ia-fine-tuning.md %}) — modelos pre-entrenados, qué cambia el fine-tuning y qué riesgos se heredan del modelo base.
