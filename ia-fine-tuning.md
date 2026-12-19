@@ -1,10 +1,10 @@
 ---
-title: Fine-tuning y modelos heredados
+title: Fine-tuning, herencia y model cards
 parent: Inteligencia Artificial
 nav_order: 3
 ---
 
-# Pre-trained models, fine-tuning y el problema de la herencia
+# Fine-tuning, modelos heredados y model cards
 
 Notas de TryHackMe (learning path *AI Security*). Casi nadie entrena un LLM desde cero: se parte del modelo de otro. Y con el modelo viene todo lo que trae adentro.
 
@@ -60,6 +60,41 @@ Cuando desplegás un modelo fine-tuned, desplegás también **toda la base que t
 - Volver a evaluar la safety y probar prompt injection **después** de cada fine-tuning.
 - Revisar los datos de fine-tuning: pocos ejemplos maliciosos alcanzan.
 
+## Los modelos son una caja negra
+
+| | ¿Se puede auditar por dentro? |
+|---|---|
+| **Código fuente** | Sí, se lee |
+| **Binario compilado** | Sí, con trabajo: se desensambla y se recorre paso a paso |
+| **Pesos de un modelo** | No: miles de millones de números que no dicen qué datos los formaron ni qué comportamientos esconden |
+
+Confiar en un modelo es **confiar en el proceso que lo produjo**.
+
+> **Probar no es auditar.** Los benchmarks y el **red teaming** sirven, pero son un **muestreo**: muestran cómo se portó con los inputs que probaste, no qué hará con los que no se te ocurrieron. Un backdoor puede pasar todas las pruebas si nadie usa el disparador.
+
+## Model cards
+
+Documento estructurado que acompaña al modelo: qué es, cómo se hizo y dónde falla. Lo propusieron investigadores de **Google en 2019**. Es la **etiqueta nutricional** del modelo: no ves adentro del producto, pero te dice qué tiene y con qué tener cuidado.
+
+| Sección | Qué te tiene que decir |
+|---|---|
+| **Training data** | Fuentes, cómo se filtraron, faltantes y sesgos conocidos |
+| **Intended use** | Para qué se diseñó y para qué **no** |
+| **Evaluation results** | Métricas en distintas condiciones y grupos demográficos |
+| **Known limitations** | Cuándo rinde mal o se comporta de forma inesperada |
+| **Bias assessment** | Dónde los datos o la evaluación pudieron meter sesgo |
+| **Licence** | Qué podés hacer legalmente con el modelo |
+
+### El problema: muchas están incompletas
+
+- Suelen ser vagas, parciales o **directamente no existir**.
+- Son **voluntarias** en la mayoría de los casos, y contar las limitaciones puede frenar la adopción: hay poco incentivo para ser exhaustivo.
+- La **Data Provenance Initiative** auditó más de **1.800 datasets** y encontró huecos de documentación en toda la cadena.
+
+> **Matiz (no es de la room):** en la UE, el **AI Act** ya exige documentación técnica a los proveedores de modelos de propósito general, aunque no pide una "model card" con ese nombre.
+
+**Una model card pobre o ausente es una señal de alerta:** o no evaluaron bien el modelo, o no quisieron contar lo que encontraron. Sin ella no hay *audit trail*. Y *"hope is not a control"*: la esperanza no es un control de seguridad.
+
 ## Glosario rápido para preguntas de la room
 
 | Término | Qué es |
@@ -71,3 +106,9 @@ Cuando desplegás un modelo fine-tuned, desplegás también **toda la base que t
 | Qué le pasa a la safety alignment | **Se erosiona**, no se rompe |
 | Ataque al que son más susceptibles los fine-tuned | **Prompt injection** |
 | Versión puntual del modelo base | **Checkpoint** |
+| Sistema cuyo interior no se puede inspeccionar | **Black box** |
+| Probar el modelo con prompts adversarios | **Red teaming** |
+| Documento que describe el modelo y sus límites | **Model card** |
+| Quién introdujo las model cards y cuándo | **Google, 2019** |
+| Sección que dice para qué se diseñó el modelo | **Intended use** |
+| Quién auditó más de 1.800 datasets | **Data Provenance Initiative** |
