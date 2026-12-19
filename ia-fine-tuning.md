@@ -95,6 +95,44 @@ Documento estructurado que acompaña al modelo: qué es, cómo se hizo y dónde 
 
 **Una model card pobre o ausente es una señal de alerta:** o no evaluaron bien el modelo, o no quisieron contar lo que encontraron. Sin ella no hay *audit trail*. Y *"hope is not a control"*: la esperanza no es un control de seguridad.
 
+## Práctica: auditar un modelo de terceros
+
+La room simula un repositorio estilo **HuggingFace** con el modelo `enterprise-classifier-v2`. Cualquiera puede subir un modelo ahí: es un riesgo de supply chain.
+
+> Las severidades son un criterio orientativo, no el puntaje oficial de la room.
+
+| Red flag | Por qué importa | Severidad |
+|---|---|---|
+| Pesos en **`.pkl`** (pickle) | Puede **ejecutar código arbitrario al cargarse**. Preferir **`.safetensors`** | **Crítica** |
+| Datos de *"publicly available web sources"* | Sin fuentes ni filtrado: no se puede descartar **data poisoning** | **Alta** |
+| Modelo base sin link, autor ni hash | No se sabe qué se hereda | **Alta** |
+| Sin limitaciones ni sesgos | Faltan secciones clave de la model card | **Alta** |
+| Pesa **268 MB** y la base unos **440 MB** | Puede ser cuantización, pero nadie lo documentó | **Media/Alta** |
+| Licencia *"custom, contact us"* | No se sabe si se puede usar legalmente | **Media** |
+| Un único F1 de 0.91 | Sin detalle por categoría ni pruebas adversarias | **Media** |
+| Early stopping según *training loss* | Debería mirar la pérdida de validación: puede esconder **overfitting** | **Baja/Media** |
+| Pocas descargas (127) | Señal débil: casi nadie lo probó | **Baja** |
+
+### Checklist antes de aprobar un modelo
+
+1. **Origen:** ¿quién lo publica? ¿De qué modelo base y checkpoint sale?
+2. **Archivos:** ¿usa `.safetensors`? ¿Hay `.pkl`, `.pt`, `.bin` o scripts `.py`? ¿Pide `trust_remote_code`?
+3. **Tamaño:** ¿coincide con el modelo base? Si no, ¿está explicado?
+4. **Datos:** ¿dice las fuentes y cómo se filtraron?
+5. **Límites:** ¿documenta limitaciones, sesgos y usos no previstos?
+6. **Evaluación:** ¿hay resultados detallados y pruebas adversarias?
+7. **Licencia:** ¿permite el uso que le vas a dar?
+
+## Para llevarse de la room
+
+- **Datos sin auditar:** la mayoría de las organizaciones no sabe de dónde salieron los datos de entrenamiento ni si los manipularon.
+- **PII y credenciales en los pesos:** el scraping masivo las mete en el modelo, y **no se pueden parchear** una vez desplegado.
+- **Cuantización y federated learning:** traen eficiencia o privacidad, pero con trade-offs de seguridad que rara vez se documentan.
+- **Herencia:** el fine-tuning arrastra todo lo que hay en la base.
+- **Opacidad:** las pruebas muestrean el comportamiento, no lo auditan.
+
+> Las tres preguntas: **¿de dónde vino este modelo? ¿Qué contiene? ¿Alguien lo sabe de verdad?**
+
 ## Glosario rápido para preguntas de la room
 
 | Término | Qué es |
@@ -112,3 +150,7 @@ Documento estructurado que acompaña al modelo: qué es, cómo se hizo y dónde 
 | Quién introdujo las model cards y cuándo | **Google, 2019** |
 | Sección que dice para qué se diseñó el modelo | **Intended use** |
 | Quién auditó más de 1.800 datasets | **Data Provenance Initiative** |
+| Formato de pesos que puede ejecutar código | **Pickle (`.pkl`)** |
+| Formato seguro para los pesos | **Safetensors** |
+| Reducir la precisión de los pesos para achicar el modelo | **Quantisation** |
+| Entrenar entre varios sin centralizar los datos | **Federated learning** |
