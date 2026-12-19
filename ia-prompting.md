@@ -159,6 +159,84 @@ La jerarquía funciona como un **límite de seguridad**, pero es un límite blan
 - **No guardar secretos en el system prompt:** asumir que se puede filtrar.
 - **Poner los límites duros afuera del modelo:** permisos mínimos, validación del output y aprobación humana para acciones sensibles.
 
+## Técnicas de prompting
+
+| Técnica | Qué es | Cuándo usarla |
+|---|---|---|
+| **Zero-shot** | Pedís sin dar ejemplos | Tareas simples y claras |
+| **One-shot** | Das **1** ejemplo | Aclarar formato o estilo |
+| **Few-shot** | Das **2 a 5** ejemplos | Patrones complejos, dominio específico, casos borde |
+| **Chain-of-Thought (CoT)** | Pedís que razone por pasos | Análisis de varios pasos, debugging, justificar conclusiones |
+| **Templates** | Prompt guardado con huecos para completar | Tareas repetidas, trabajo en equipo |
+
+Ninguna es "mejor": cada una sirve para algo distinto.
+
+### Zero, one y few-shot
+
+*Shot* = ejemplo dentro del prompt. El modelo capta el patrón en el momento (**in-context learning**), pero **no se reentrena**: en otra conversación no lo recuerda.
+
+**Zero-shot:**
+
+```
+Classify this log entry as INFO, WARN, or ERROR:
+"2025-02-17 14:23:11 Failed to connect to database after 3 retries"
+```
+
+**One-shot:**
+
+```
+Extract vulnerability info as JSON:
+Example: "SQL injection in login.php line 47" → {"type": "SQL injection", "file": "login.php", "line": 47}
+Now extract: "XSS vulnerability in search.js line 203"
+```
+
+**Few-shot:**
+
+```
+Classify these authentication events:
+- "User admin logged in from 192.168.1.100" → NORMAL
+- "Failed login attempt for root from 203.0.113.42" → SUSPICIOUS
+- "5 failed logins for user bob in 10 seconds" → ATTACK
+Now classify: "User guest logged in from 10.0.0.5 at 3:47 AM"
+```
+
+> Usá 2-3 ejemplos **variados**, que cubran casos borde y tengan **la misma estructura**.
+
+### Chain-of-Thought
+
+Presentada por investigadores de **Google en 2022**. El modelo escribe los pasos intermedios antes de responder. Mejora en aritmética, lógica y problemas de varios pasos.
+
+- **Con ejemplos:** el ejemplo incluye el razonamiento, no solo la respuesta.
+- **Zero-shot CoT:** alcanza con agregar **"Let's think step by step"**.
+
+```
+Sin CoT:  "invoice.pdf.exe" por email → Sí, sospechoso.
+
+Con CoT:  1. Tiene doble extensión (.pdf.exe), típico para disfrazar ejecutables.
+          2. Llegó por email, vía común de malware.
+          3. Un PDF legítimo no termina en .exe.
+          → Sí, marcar como amenaza de alta prioridad.
+```
+
+**Límites:**
+
+- Según la room, funciona bien en modelos de **más de 100B de parámetros**. Los chicos pueden armar razonamientos que suenan bien y llegan a una respuesta equivocada.
+- Los **modelos de razonamiento** (serie o1, modo *thinking* de Claude) ya lo traen incorporado.
+- Que el razonamiento suene lógico **no prueba que sea correcto**: hay que verificarlo igual (agregado, no es de la room).
+
+### Template: revisión de código
+
+```
+Review this [LANGUAGE] code for [VULNERABILITY_TYPES]:
+Context: [PURPOSE]
+Code: [CODE_BLOCK]
+Output format:
+1. Vulnerabilities found (severity: critical/high/medium/low)
+2. Affected lines
+3. Remediation steps
+4. Example secure code
+```
+
 ## Glosario rápido para preguntas de la room
 
 | Término | Qué es |
@@ -180,3 +258,11 @@ La jerarquía funciona como un **límite de seguridad**, pero es un límite blan
 | Instrucciones fijas que define el desarrollador | **System prompt** |
 | Pedido que escribe el usuario final | **User prompt** |
 | Cómo es el respeto del modelo por los roles | **Probabilístico**, no garantizado |
+| Prompt sin ejemplos | **Zero-shot** |
+| Prompt con 1 ejemplo | **One-shot** |
+| Prompt con 2 a 5 ejemplos | **Few-shot** |
+| Aprender de los ejemplos del prompt | **In-context learning** |
+| Hacer que el modelo razone por pasos | **Chain-of-Thought (CoT)** |
+| Frase de zero-shot CoT | **"Let's think step by step"** |
+| Tamaño desde el que CoT funciona bien | **100B de parámetros** |
+| Estructura de prompt reutilizable | **Prompt template** |
