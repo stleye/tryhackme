@@ -25,3 +25,4 @@ Usá el **buscador** de arriba o la barra lateral para navegar.
 - **[Rooms]({% link rooms.md %})** — recorridos completos: Blue, Biblioteca.
 - **[Hydra]({% link hydra.md %})** — fuerza bruta de contraseñas online (SSH, FTP, formularios web).
 - **[Gobuster]({% link gobuster.md %})** — enumeración de directorios, subdominios y vhosts web.
+- **[Shells]({% link shells.md %})** — reverse, bind y web shells; control remoto en ofensiva.
