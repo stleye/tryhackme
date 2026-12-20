@@ -24,3 +24,4 @@ Usá el **buscador** de arriba o la barra lateral para navegar.
 - **[Inteligencia Artificial]({% link ia.md %})** — IA, ML, Deep Learning, redes neuronales y LLMs.
 - **[Rooms]({% link rooms.md %})** — recorridos completos: Blue, Biblioteca.
 - **[Hydra]({% link hydra.md %})** — fuerza bruta de contraseñas online (SSH, FTP, formularios web).
+- **[Gobuster]({% link gobuster.md %})** — enumeración de directorios, subdominios y vhosts web.
