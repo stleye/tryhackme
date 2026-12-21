@@ -26,3 +26,4 @@ Usá el **buscador** de arriba o la barra lateral para navegar.
 - **[Hydra]({% link hydra.md %})** — fuerza bruta de contraseñas online (SSH, FTP, formularios web).
 - **[Gobuster]({% link gobuster.md %})** — enumeración de directorios, subdominios y vhosts web.
 - **[Shells]({% link shells.md %})** — reverse, bind y web shells; control remoto en ofensiva.
+- **[SOC]({% link soc.md %})** — Security Operations Center: monitoreo, detección y respuesta (defensiva).
