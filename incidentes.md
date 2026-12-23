@@ -28,6 +28,37 @@ Llevado al mundo digital: a un ataque informático se lo llama **incidente de se
 
 ---
 
+## De evento a incidente
+
+No todo lo que salta es un incidente. Hay una cadena que va del ruido normal hasta algo que hay que atender:
+
+1. **Eventos** — todo proceso (interactivo como un juego, o de fondo como un servicio) genera registros de lo que hace. Se producen **en cantidades enormes**; la mayoría es actividad normal.
+2. **Logs** — esos eventos se ingieren en soluciones de seguridad (un **SIEM**, por ejemplo). Son demasiados para revisarlos a mano.
+3. **Alertas** — cuando la solución encuentra un evento (o grupo) asociado a una posible actividad dañina, **dispara una alerta**. Ahí empieza el análisis del equipo.
+4. **Triage de la alerta:**
+
+   | Tipo | Qué es | Ejemplo |
+   |------|--------|---------|
+   | **Falso positivo** | Parece peligroso pero **no** lo es | Alerta por mucha data saliendo a una IP externa → era un **backup** a la nube |
+   | **Verdadero positivo** | Parece peligroso y **sí** lo es | Alerta de phishing → era un **mail de phishing** real para comprometer al usuario |
+
+5. **Incidente** — un **verdadero positivo** confirmado se llama **incidente**.
+
+### Niveles de severidad
+
+Si caen varios incidentes a la vez, ¿cuál atendés primero? Se clasifican por el **impacto** que pueden causar:
+
+| Severidad | Prioridad |
+|-----------|-----------|
+| **Critical** | La más alta — siempre primero |
+| **High** | Después de los críticos |
+| **Medium** | Impacto moderado |
+| **Low** | La más baja |
+
+> La severidad no cambia *qué* es el incidente, sino **en qué orden** lo atendés.
+
+---
+
 ## Qué cubre la room
 
 - Qué son los incidentes y sus **niveles de severidad**
