@@ -71,6 +71,28 @@ Dispositivo que **impide escribir** en el medio que estás analizando. Al conect
 
 > **La idea de fondo de las tres:** en forense, la evidencia solo sirve si podés demostrar que **nadie la tocó ni la alteró**. Autorización (legal), cadena de custodia (trazabilidad) y write blocker (técnico) cubren eso desde tres ángulos.
 
+## Windows forensics
+
+En la fase de **collection** se toman **imágenes forenses**: copias **bit a bit** de todo el sistema. Dos tipos, y la diferencia es clave:
+
+| Imagen | Qué captura | Tipo de dato | Ejemplos |
+|---|---|---|---|
+| **Disk image** | Todo el almacenamiento (HDD/SSD) | **No volátil** (sobrevive al reinicio) | Archivos, media, documentos, historial de navegación |
+| **Memory image** | La RAM del sistema | **Volátil** (se pierde al apagar) | Procesos corriendo, archivos abiertos, conexiones de red activas |
+
+> **La regla de oro: capturá la memoria PRIMERO.** La RAM es volátil: un apagado o reinicio **borra todo**. El disco puede esperar, la memoria no. Esto es el **orden de volatilidad**.
+
+### Herramientas
+
+| Tarea | Herramienta | Para qué |
+|---|---|---|
+| **Disk — adquirir** | **FTK Imager** | Crea (y también analiza) imágenes de disco. Interfaz gráfica |
+| **Disk — analizar** | **Autopsy** | Plataforma open-source: keyword search, recuperar borrados, metadata, extension mismatch |
+| **Memory — adquirir** | **DumpIt** | Vuelca la RAM por línea de comandos |
+| **Memory — analizar** | **Volatility** | Analiza imágenes de RAM con **plugins** (uno por artefacto). Soporta Windows, Linux, macOS, Android |
+
+> **Cómo recordar el cuadro:** la dupla de **disco** es FTK Imager (saca) + Autopsy (lee); la de **memoria** es DumpIt (saca) + Volatility (lee). Un tomar y un leer por cada tipo de imagen.
+
 ## Qué cubre la room
 
 - Fases del digital forensics
