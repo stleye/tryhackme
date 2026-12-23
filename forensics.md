@@ -93,6 +93,45 @@ En la fase de **collection** se toman **imágenes forenses**: copias **bit a bit
 
 > **Cómo recordar el cuadro:** la dupla de **disco** es FTK Imager (saca) + Autopsy (lee); la de **memoria** es DumpIt (saca) + Volatility (lee). Un tomar y un leer por cada tipo de imagen.
 
+## Caso práctico: metadata de archivos
+
+**La idea:** todo lo que hacés en un dispositivo **deja rastros**. Los archivos guardan **metadata** (datos sobre el dato) que delata quién, cuándo y dónde se crearon. En el caso del gato secuestrado, la metadata del rescate es la pista.
+
+Archivos del lab en la AttackBox:
+
+```
+cd /root/Rooms/introdigitalforensics
+```
+
+### Metadata de documentos — `pdfinfo`
+
+Un `.txt` guarda poco (fecha de creación y modificación). Un documento de Word guarda **mucho más**, y al exportar a PDF **se mantiene casi toda**.
+
+```
+pdfinfo documento.pdf
+```
+
+Muestra: **Creator**, **Producer** (qué programa lo hizo), **CreationDate**, **ModDate**, páginas, versión de PDF, etc. Con eso sabés, por ejemplo, que se hizo con "MS Word for Office 365" tal fecha.
+
+### Metadata de fotos — EXIF con `exiftool`
+
+**EXIF** (*Exchangeable Image File Format*) es la metadata que una cámara o celular incrusta en cada foto:
+
+- Modelo de cámara / celular
+- Fecha y hora de la toma
+- Ajustes (focal, apertura, ISO...)
+- **Coordenadas GPS** (si el celu tiene el sensor activo) ← la joya forense
+
+```
+exiftool imagen.jpg
+```
+
+Buscá la línea **GPS Position**. Esas coordenadas te dicen **dónde se sacó la foto**.
+
+> **Para buscarlas en un mapa:** reemplazá `deg` por `°` y sacá los espacios de más. Ej: `51 deg 31' 4.00" N` → `51°31'4.0"N`. Pegalo en Google/Bing Maps y aparece la calle.
+
+> **La lección:** sacar una foto con el GPS activo y mandarla **filtra tu ubicación exacta**. Lo que para el forense es una pista, para vos es un riesgo de privacidad: limpiá la EXIF antes de publicar fotos.
+
 ## Qué cubre la room
 
 - Fases del digital forensics
