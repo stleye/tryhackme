@@ -29,3 +29,4 @@ Usá el **buscador** de arriba o la barra lateral para navegar.
 - **[SOC]({% link soc.md %})** — Security Operations Center: monitoreo, detección y respuesta (defensiva).
 - **[Digital Forensics]({% link forensics.md %})** — investigar dispositivos: fases, tipos, adquisición de evidencia y Windows forensics.
 - **[Respuesta a Incidentes]({% link incidentes.md %})** — Incident Response: fases (SANS/NIST), tipos de incidentes, playbooks y plan de respuesta.
+- **[C2 y Redirectors]({% link c2-redirectors.md %})** — Command & Control, intermediarios (router/IoT comprometido), beaconing, interposición y detección.
